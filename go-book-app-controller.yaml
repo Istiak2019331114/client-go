@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: go-book-app-controller
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: go-book-app-controller
+  template:
+    metadata:
+      labels:
+        app: go-book-app-controller
+    spec:
+      serviceAccountName: go-book-app-sa
+      containers:
+        - name: go-book-app-controller
+          image: istiaka2i/create-deploy:latest
+          imagePullPolicy: Always
+      restartPolicy: Always
